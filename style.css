@@ -1,0 +1,114 @@
+/* --- বেসিক রিসেট এবং ফন্ট --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #2b1d1d; /* আপনার আগের ব্যাকগ্রাউন্ড কালার */
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-transform: capitalize;
+}
+
+/* --- চয়েস কন্টেইনার (মোবাইলে এটি এক লাইনে থাকবে এবং ইমেজ ছোট হবে) --- */
+.coices {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* ইমেজের মাঝখানের দূরত্ব */
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.arman {
+    flex: 1;
+    max-width: 100px; /* মোবাইলে গোল বৃত্তগুলো সর্বোচ্চ ১০০ পিক্সেল হবে */
+    aspect-ratio: 1 / 1; /* নিখুঁত গোল রাখার জন্য */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+/* বাটনগুলোতে টাচ বা ক্লিক করলে একটু ছোট-বড় হবে */
+.arman:active {
+    transform: scale(0.9); 
+}
+
+/* আলাদা আলাদা ব্যাকগ্রাউন্ড কালার (আপনার স্ক্রিনশট অনুযায়ী) */
+#rock { background-color: #5cb85c; }
+#paper { background-color: #337ab7; }
+#scissors { background-color: #f0ad4e; }
+
+.arman img {
+    width: 70%; /* বৃত্তের ভেতরে ইমেজটি সুন্দর মাপে থাকবে */
+    height: auto;
+    object-fit: contain;
+}
+
+/* --- স্কোর বোর্ড --- */
+#score-board {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 30px;
+}
+
+.score {
+    font-size: 1.2rem;
+}
+
+.score p:first-child {
+    font-size: 3rem; /* স্কোরের সংখ্যাটি বড় দেখাবে */
+    font-weight: bold;
+}
+
+/* --- মেসেজ বক্স (মোবাইলের স্ক্রিন অনুযায়ী চওড়া হবে) --- */
+.msg-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 0 15px;
+}
+
+#msg {
+    background-color: #f1f1f1; /* ডিফল্ট কালার */
+    color: black;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    text-transform: capitalize;
+}
+
+/* --- ছোট মোবাইল স্ক্রিনের জন্য বিশেষ অ্যাডজাস্টমেন্ট (Media Query) --- */
+@media (max-width: 360px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+    .coices {
+        gap: 10px;
+    }
+    .score p:first-child {
+        font-size: 2.5rem;
+    }
+    #msg {
+        font-size: 1rem;
+    }
+}
